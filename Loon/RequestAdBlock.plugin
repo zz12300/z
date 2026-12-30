@@ -1,0 +1,27 @@
+#!name = RequestAdBlock 请求记录去广告（分流+脚本组合）
+#!desc = 拦截 2026-12-30 Loon 请求记录分析中仍在漏过的广告/追踪域名：[Rule] 域名规则 REJECT + [Script] http-request 空响应第二层拦截。公开仓库版，Loon 可直接订阅拉取（脚本同在 zz12300/z）。
+#!author = Cold ice / Muse
+#!date = 2026-12-30
+#!tag = 去广告,分流,脚本
+
+[Rule]
+# 腾讯 QQ 空间广告信标（漏过 765 次）
+DOMAIN,sq.bls.mdt.qq.com,REJECT
+# 腾讯优量汇广告 SDK 上报（漏过 31 次）
+DOMAIN,sdkreport.e.qq.com,REJECT
+# 字节跳动日志上报（漏过 4+1 次）
+DOMAIN,log.snssdk.com,REJECT
+DOMAIN,log-lq.snssdk.com,REJECT
+# LinkedIn 广告像素 / Google 广告点击追踪（各漏过 1 次）
+DOMAIN,px.ads.linkedin.com,REJECT
+DOMAIN,www.googleadservices.com,REJECT
+# TikTok / X 数据分析追踪（各漏过 1 次）
+DOMAIN,analytics.tiktok.com,REJECT
+DOMAIN,analytics-ipv6.tiktokw.us,REJECT
+DOMAIN,analytics.twitter.com,REJECT
+
+[Script]
+http-request ^https?:\/\/(sq\.bls\.mdt\.qq\.com|sdkreport\.e\.qq\.com|log(-lq)?\.snssdk\.com|px\.ads\.linkedin\.com|www\.googleadservices\.com|analytics\.tiktok\.com|analytics-ipv6\.tiktokw\.us|analytics\.twitter\.com)\/ script-path=https://raw.githubusercontent.com/zz12300/z/main/Script/RequestAdBlock.js,tag=RequestAdBlock脚本去广告,requires-body=false,timeout=10,enable=true
+
+[Mitm]
+hostname = sq.bls.mdt.qq.com, sdkreport.e.qq.com, log.snssdk.com, log-lq.snssdk.com, px.ads.linkedin.com, www.googleadservices.com, analytics.tiktok.com, analytics-ipv6.tiktokw.us, analytics.twitter.com
